@@ -3011,7 +3011,7 @@ The use of attribute groups is restricted in a [conforming schema document](#def
 
 **Rule 9-39:** List item type defined by conformant schemas || The item type of a list simple type definition MUST have a target namespace equal to the target namespace of the XML Schema document within which it is defined, or a namespace that is imported as conformant by the [schema document](#dot) within which it is defined. (N5R 11-6)
 
-**Rule 9-40:** Union member types defined by conformant schemas || Every member type of a union simple type definition MUST have a target namespace that is equal to either the target namespace of the XML Schema document within which it is defined or a namespace that is imported as conformant by the [schema document](#dot) within which it is defined. (N5R 11-7)
+**Rule 9-40:** Union member types defined by conformant schemas || Every member type of a union simple type definition MUST have a target namespace that is equal to either the target namespace of the XML Schema document within which it is defined or a namespace that is imported as conformant by the [schema document](#dot) within which it is defined, or the XML Schema namespace. (N5R 11-7)
 
 ## 9.3 Rules for attribute and element declarations
 
