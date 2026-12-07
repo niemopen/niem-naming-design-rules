@@ -17,18 +17,17 @@
 
   <h1 id="niem-naming-and-design-rules-ndr-version-60">NIEM Naming and
   Design Rules (NDR) Version 6.0</h1>
-  <h2 id="project-specification-01">Project Specification 01</h2>
-  <h2 id="29-august-2025">29 August 2025</h2>
+  <h2 id="oasis-standard">OASIS Standard</h2>
+  <h2 id="28-november-2025">28 November 2025</h2>
   <p> </p>
   <h4 id="this-stage">This stage:</h4>
+  <p><a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html">https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html</a>
+  (Authoritative) <br>
+  <a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.pdf">https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.pdf</a></p>
+  <h4 id="previous-stage">Previous stage:</h4>
   <p><a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.html">https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.html</a>
   (Authoritative) <br>
   <a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.pdf">https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.pdf</a></p>
-  <h4 id="previous-stage">Previous stage:</h4>
-  <p><a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.html">https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.html</a>
-  <br>
-  <a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.pdf">https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.pdf</a>
-  (Authoritative)</p>
   <h4 id="latest-stage">Latest stage:</h4>
   <p><a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html">https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html</a>
   (Authoritative)<br />
@@ -36,9 +35,8 @@
   <h4 id="open-project">Open Project:</h4>
   <p><a href="https://www.niemopen.org/">OASIS NIEMOpen OP</a></p>
   <h4 id="project-chair">Project Chair:</h4>
-  <p>Katherine Escobar (katherine.b.escobar.civ@mail.mil), <a
-  href="https://www.jcs.mil/Directorates/J6-C4-Cyber/">Joint Staff
-  J6</a></p>
+  <p>Paul Wormeli (Paul.Wormeli@ijis.org), <a
+  href="https://www.ijis.org/">IJIS Institute</a></p>
   <h4 id="ntac-technical-steering-committee-chairs">NTAC Technical
   Steering Committee Chairs:</h4>
   <p>Brad Bolliger (brad.bolliger@ey.com), <a href="ey.com">EY</a><br />
@@ -117,8 +115,9 @@
   should be used:</p>
   <p><strong>[NIEM-NDR-v6.0]</strong></p>
   <p><em>NIEM Naming and Design Rules (NDR) Version 6.0</em>. Edited by
-  Scott Renner. DATE-TODO. OASIS Project Specification 01.<br />
-  <a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-ps01.html">https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-ps01.html</a>.<br />
+  James Cabral, Tom Carlson, and Scott Renner. 05 December 2025. OASIS
+  Standard..<br />
+  <a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html">https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html</a>.<br />
   Latest stage:
   <a href="https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html">https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html</a>.</p>
   <hr />
@@ -8535,8 +8534,8 @@ nc:Location2DGeospatialCoordinate
   href="#49-dataproperty">§4.9</a>)</em>. If the datatype is not derived
   from <code>xs:string</code>, then the value in the RDF triple includes
   a specification of the XSD base type, in the form
-  <code>"$value"^^$baseType</code>, where <em><span
-  class="math inline"><em>v</em><em>a</em><em>l</em><em>u</em><em>e</em> * <em>i</em><em>s</em><em>t</em><em>h</em><em>e</em><em>l</em><em>i</em><em>t</em><em>e</em><em>r</em><em>a</em><em>l</em><em>a</em><em>n</em><em>d</em>*</span>baseType</em>
+  <code>"$value"^^$baseType</code>, where
+  <em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>a</mi><mi>l</mi><mi>u</mi><mi>e</mi><mo>*</mo><mi>i</mi><mi>s</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>l</mi><mi>i</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>l</mi><mi>a</mi><mi>n</mi><mi>d</mi><mo>*</mo></mrow><annotation encoding="application/x-tex">value* is the literal and *</annotation></semantics></math>baseType</em>
   is the QName of the XSD type. For example, in <a
   href="#ex14-14">example 14-14</a> below, the datatype of
   <code>nc:ItemQuantity</code> is derived from <code>xsd:decimal</code>;

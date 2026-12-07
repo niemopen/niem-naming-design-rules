@@ -12,18 +12,18 @@ This is the width of a code block in the PDF version
 -->
 
 # NIEM Naming and Design Rules (NDR) Version 6.0
-## Project Specification 01
-## 29 August 2025
+## OASIS Standard
+## 28 November 2025
 
 &nbsp;
 
 #### This stage:
-<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.html</link>  (Authoritative) <br>
-<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.pdf</link>
+<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html</link> (Authoritative) <br>
+<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.pdf</link>
 
 #### Previous stage:
-<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.html</link> <br>
-<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.pdf</link> (Authoritative)
+<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.html</link> (Authoritative) <br>
+<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.pdf</link> 
 
 #### Latest stage:
 
@@ -34,7 +34,7 @@ This is the width of a code block in the PDF version
 [OASIS NIEMOpen OP](https://www.niemopen.org/)
 
 #### Project Chair:
-Katherine Escobar (katherine.b.escobar.civ@mail.mil), [Joint Staff J6](https://www.jcs.mil/Directorates/J6-C4-Cyber/)
+Paul Wormeli (Paul.Wormeli@ijis.org), [IJIS Institute](https://www.ijis.org/)
 
 #### NTAC Technical Steering Committee Chairs:
 Brad Bolliger (brad.bolliger@ey.com), [EY](ey.com) \
@@ -77,8 +77,8 @@ When referencing this specification the following citation format should be used
 
 **[NIEM-NDR-v6.0]**
 
-_NIEM Naming and Design Rules (NDR) Version 6.0_. Edited by Scott Renner. DATE-TODO.  OASIS Project Specification 01. \
-<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-ps01.html</link>.\
+_NIEM Naming and Design Rules (NDR) Version 6.0_. Edited by James Cabral, Tom Carlson, and Scott Renner. 05 December 2025. OASIS Standard.. \
+<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html</link>.\
 Latest stage: <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html</link>.
 
 -------

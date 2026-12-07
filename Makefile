@@ -1,6 +1,6 @@
 .PHONY: all clean md html
 
-NDR     = ndr-v6.0-ps01
+NDR     = ndr-v6.0-os
 NDRHTML = $(NDR).html
 NDRPDF  = $(NDR).pdf
 SRC     = ndr6src.md
@@ -33,7 +33,7 @@ PDFARGS = \
   --footer-spacing 4 \
   --footer-left '' \
   --footer-center 'fCopyright © OASIS Open 2025. All Rights Reserved.' \
-  --footer-right 'f{formatted_date}  - Page [page] of [topage]' \
+  --footer-right '28 November 2025 - Page [page] of [topage]' \
   --footer-font-size 8 \
   --footer-font-name LiberationSans
 
