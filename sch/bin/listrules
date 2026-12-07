@@ -1,0 +1,49 @@
+#!/usr/bin/perl
+
+# Parses the markdown source for NDR (../ndr6src.md)
+# to generate a list of rule file names.
+
+use warnings;
+use strict;
+
+open SRC, "../ndr6src.md" or die "Can't open NDR source file: $!\n";
+
+while (<SRC>) {
+  next unless m/^\*\*Rule (\d+-\d+):\*\*/;
+  next unless m/^\*\*Rule (\d+-\d+):\*\* ([^|]*) \|\| (.*) \(/;
+  my $n6rule  = $1;
+  my $n6name  = $2;
+  my $n6text  = $3;
+#  print "n6rule=$n6rule\n" if $n6rule;
+#  print "n6name=$n6name\n" if $n6name;
+#  print "n6text=$n6text\n" if $n6text;
+  
+  m/^\*\*Rule (\d+-\d+):\*\* ([^|]*) \|\| (.*) \(N5R ([-,\d]+)\)/;
+  my $n5rules = $4;
+  
+  if (!defined $n5rules) {
+    print "$n6rule.xml\n";
+    next;
+  }
+
+#  print "n5rules=$n5rules\n" if $n5rules;
+
+  my @n5ra    = split(/,/, $n5rules);
+  my $n5rule;
+
+  $n6name =~ tr/<>//d;
+  $n6text =~ tr/<>//d;
+  $n6text =~ s/In CMF.*\. In XSD, (\w)/uc($1)/ge;
+  $n6text =~ s/\[([^]]+)\]\(#def\)/$1/g;
+  $n6text =~ s/\[+([^]]+)\]+\(#ref\)/$1/g;
+  $n6text =~ s/\*\(see[^)]+\)\)\*//;
+  $n6text =~ tr/`//d;
+
+  my $suf = ($n5rules =~ m/,/ ? 'a' : '');
+  foreach $n5rule (@n5ra) {
+    print "$n6rule$suf.xml\n";
+    $suf = chr(ord($suf)+1);
+  }
+}
+close SRC;
+

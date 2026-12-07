@@ -1,14 +1,17 @@
 #!/usr/bin/perl
 
-# Extract NDR6 rule numbers, names, text, and NDR5 mapping
-# from ndr6src.md
+# Parses the markdown source for NDR (../ndr6src.md)
+# to generate a mapping table (%maptab) from NDR5 rule numbers
+# to NDR6 rule numbers, names, text.  Used by "convert" program.
 
 use warnings;
 use strict;
 
+open SRC, "../ndr6src.md" or die "Can't open NDR source file: $!\n";
+
 print "my \%maptab = (\n";
 
-while (<>) {
+while (<SRC>) {
   next unless m/^\*\*Rule (\d+-\d+):\*\* ([^|]*) \|\| (.*) \(N5R ([-,\d]+)\)/;
   my $n6rule  = $1;
   my $n6name  = $2;
@@ -32,5 +35,5 @@ while (<>) {
     $suf = chr(ord($suf)+1);
   }
 }
-
+close SRC;
 print ");\n";

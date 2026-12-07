@@ -1,28 +1,311 @@
 #!/usr/bin/perl
 
-# Run schematron rules against a library of test schema files
-# Test schema files are in current directory; eg. "7-10.xsd" or "9-17c.xsd"
-# Corresponding rules are ../rules/7-10.xml or ../rules/9-17c.xml
+# Run schematron rules against a library of test schema files.
+#
+# Invocation:
+#   dotest [-v] [-p] rtest-dir rule-dir [test ...]
+#
+# Examples:
+#   dotest ../rtest ../rule
+#   dotest -v ../rtest ../rule 9-20a 9-20b
+#   dotest -p ../rtest ../rule 9-20a.xsd
+#
+# Notes:
+# - This version assumes each test is a single XSD file.
+# - Individual test arguments do not need the .xsd suffix.  For example:
+#     9-20a
+#   is resolved as:
+#     9-20a.xsd
+# - The matching rule file is looked up as:
+#     <rule-dir>/<rule-name>.xml
+#   where rule-name comes from the test file name, for example:
+#     9-20a.xsd   -> 9-20a.xml
+#     9-20a#2.xsd -> 9-20a.xml
+# - Each test XSD is first checked to make sure it compiles as an XML Schema.
+# - With -p, the generated Schematron wrapper and XML catalog are kept
+#   in the rtest directory for later inspection.
+# - The generated wrapper inlines the selected rule file content instead
+#   of using <include href="..."/> for that rule.
+# - The generated wrapper uses xsl:include for ndr-functions.xsl by a
+#   path relative to the rtest directory, not an absolute filesystem path.
+# - A temporary XML catalog is generated for each test.  For now, since
+#   tests are still single-file, the catalog contains one entry for the
+#   test XSD file, keyed by that schema's target namespace.
 
 use Getopt::Std;
 use Sort::Naturally;
+use Cwd qw(abs_path);
+use File::Basename qw(basename dirname);
+use File::Spec;
+use XML::LibXML;
 
 use warnings;
 use strict;
 
-# Part one of test SCH file; add <include/> and </schema>
-my $skel = <<'EOSKEL';
+my $usage = <<'EOUSAGE';
+usage: dotest [-v] [-p] rtest-dir rule-dir [test ...]
+options:
+  -v: verbose, show results from schematron eval
+  -p: preserve generated schematron wrapper files and XML catalogs
+
+notes:
+  individual test arguments do not need the .xsd suffix
+  example: 9-20a means 9-20a.xsd
+EOUSAGE
+
+my %opt;
+getopts('vp', \%opt) or die $usage;
+
+# Require the rtest and rule directory locations.
+my $rtestDir = shift @ARGV or die $usage;
+my $ruleDir  = shift @ARGV or die $usage;
+
+# Canonicalize the supplied directories so later path handling is simpler.
+$rtestDir = abs_path($rtestDir)
+  or die "can't resolve rtest directory $rtestDir\n";
+$ruleDir = abs_path($ruleDir)
+  or die "can't resolve rule directory $ruleDir\n";
+
+die "not a directory: $rtestDir\n" unless -d $rtestDir;
+die "not a directory: $ruleDir\n"  unless -d $ruleDir;
+
+# ndr-functions.xsl is expected under src, as a sibling of rule/.
+# If ruleDir is .../rule, then srcDir is .../src.
+my $srcDir  = File::Spec->catdir(dirname($ruleDir), 'src');
+my $funcXsl = File::Spec->catfile($srcDir, 'ndr-functions.xsl');
+die "can't read $funcXsl\n" unless -r $funcXsl;
+
+# Use a relative href for the xsl:include so the generated wrapper does not
+# contain an absolute local filesystem path.
+my $funcHref = File::Spec->abs2rel($funcXsl, $rtestDir);
+$funcHref =~ s!\\!/!g;
+
+# Build the static part of the generated Schematron wrapper.
+my $skel = buildSkel($funcHref);
+
+# If specific test names were given on the command line, resolve them.
+# Otherwise, test every .xsd file in the rtest directory.
+my @files;
+if (@ARGV) {
+  foreach my $arg (@ARGV) {
+    my $path = resolveTestArg($arg);
+    die "can't read test $arg\n" unless defined $path && -r $path;
+    push @files, $path;
+  }
+}
+else {
+  opendir(my $dh, $rtestDir) or die "can't open $rtestDir: $!\n";
+  my @names = readdir($dh);
+  closedir($dh);
+
+  # Collect all .xsd files directly under the rtest directory.
+  # This version does not yet handle multi-file or directory-based tests.
+  foreach my $name (@names) {
+    next unless $name =~ m/\.xsd$/;
+    push @files, File::Spec->catfile($rtestDir, $name);
+  }
+}
+
+@files = nsort @files;
+
+my $badTestCt = 0;
+foreach my $f (@files) {
+  next unless $f =~ m/\.xsd$/;
+  print basename($f), "\n" if $opt{v};
+  testFile($f);
+}
+
+print "All tests OK\n" if $badTestCt == 0;
+printf "%d bad test%s found\n", $badTestCt, ($badTestCt == 1 ? "" : "s")
+  if $badTestCt > 0;
+
+sub resolveTestArg {
+  my ($arg) = @_;
+
+  # Try exactly what the user typed first.
+  return abs_path($arg) if -r $arg;
+
+  # If the user omitted the .xsd suffix, try adding it to the exact path.
+  if ($arg !~ m/\.xsd$/) {
+    my $with = "$arg.xsd";
+    return abs_path($with) if -r $with;
+  }
+
+  # Try relative to the rtest directory exactly as given.
+  my $cand = File::Spec->catfile($rtestDir, $arg);
+  return abs_path($cand) if -r $cand;
+
+  # Finally, if no .xsd suffix was supplied, try <rtest-dir>/<arg>.xsd.
+  if ($arg !~ m/\.xsd$/) {
+    my $with = File::Spec->catfile($rtestDir, "$arg.xsd");
+    return abs_path($with) if -r $with;
+  }
+
+  return undef;
+}
+
+sub testFile {
+  my ($tf) = @_;   # full path to test schema file, eg. ".../9-20a#2.xsd"
+
+  # Derive the rule name from the test file name.
+  # Examples:
+  #   9-20a.xsd   -> 9-20a
+  #   9-20a#2.xsd -> 9-20a
+  my $base = basename($tf);
+  my $rn   = $base;
+  $rn =~ s/(#\d+)?\.xsd$//;
+
+  # Locate the matching rule file in the supplied rule directory.
+  my $rf = File::Spec->catfile($ruleDir, "$rn.xml");
+  print "No rule file for $base\n" unless -r $rf;
+  return unless -r $rf;
+
+  # Before running Schematron, make sure the test document is itself a
+  # valid XML Schema document.  If schema compilation fails, count that as
+  # a bad test and skip further processing.
+  my $schemaErr = validateSchemaDocument($tf);
+  if (defined $schemaErr) {
+    print "Test file $base is not a valid XML Schema\n";
+    print "  $schemaErr\n";
+    $badTestCt++;
+    return;
+  }
+
+  # Read the test schema file and record which line numbers are expected
+  # to produce WARN or ERROR output.
+  my %line;
+  my $lnum = 0;
+  open(my $testfh, '<', $tf) or die "can't open $tf: $!\n";
+  while (<$testfh>) {
+    $lnum++;
+    $line{$lnum} = "WARN"  if m/<!--\s*WARN\s*-->/;
+    $line{$lnum} = "ERROR" if m/<!--\s*ERROR\s*-->/;
+  }
+  close $testfh;
+
+  # Build the generated Schematron wrapper.
+  my $schF = makeSchPath($base);
+  open(my $schfh, '>', $schF) or die "can't write $schF: $!\n";
+  print $schfh $skel;
+
+  # Inline the exact contents of the selected rule XML fragment.
+  print $schfh qq{  <!-- begin inlined rule from $rn.xml -->\n};
+  print $schfh slurpRule($rf);
+  print $schfh qq{\n  <!-- end inlined rule from $rn.xml -->\n};
+
+  print $schfh "</schema>\n";
+  close $schfh;
+
+  # For now, a test consists of exactly one XSD file: the file being tested.
+  # Later, when multi-file tests are added, expand this list.
+  my @testXsd = ($tf);
+
+  # Generate a temporary XML catalog for this test.
+  # The catalog gets one entry for each XSD file in the test, using the
+  # schema target namespace as the catalog key.
+  my $catF = makeCatalogPath($base);
+  writeCatalog($catF, @testXsd);
+
+  # Run scheval and capture its output.  In verbose mode, echo the exact
+  # command first so the generated wrapper can be reproduced manually.
+  my $result = runScheval($catF, $schF, $tf);
+
+  if ($opt{p}) {
+    print "Preserved $schF\n" if $opt{v};
+    print "Preserved $catF\n" if $opt{v};
+  }
+  else {
+    unlink $schF or warn "can't unlink $schF: $!\n";
+    unlink $catF or warn "can't unlink $catF: $!\n";
+  }
+
+  print $result if $opt{'v'};
+
+  # Compare scheval results to the expected WARN/ERROR markers in the file.
+  my @rlines = split(/\n/, $result);
+  my %badlines;
+  my $hdr = "Test file $base:\n";
+
+  foreach my $rl (@rlines) {
+    if ($rl =~ m/(WARN|ERROR)\s+[^:]+:(\d+):(\d+)\s+-- Rule ([^:]+):/) {
+      my $kind  = $1;
+      my $errln = $2;
+      $badlines{$errln} = 1;
+
+      if (!defined $line{$errln}) {
+        printf "%s  found %s on line %d, should be OK\n", $hdr, $kind, $errln;
+        $hdr = "";
+      }
+      elsif ($line{$errln} ne $kind) {
+        printf "%s  found %s on line %d, should be %s\n",
+          $hdr, $kind, $errln, $line{$errln};
+        $hdr = "";
+      }
+    }
+  }
+
+  foreach my $bl (keys %line) {
+    if (!defined $badlines{$bl}) {
+      printf "%s  no error found on line %d (should be %s)\n",
+        $hdr, $bl, $line{$bl};
+      $hdr = "";
+    }
+  }
+
+  print "Test file $base OK\n" unless $hdr eq "";
+  $badTestCt++ if $hdr eq "";
+}
+
+sub validateSchemaDocument {
+  my ($xsd) = @_;
+
+  # Compiling the file as an XML Schema is an effective way to confirm that
+  # the test input is actually a valid schema document.
+  my $ok = eval {
+    XML::LibXML::Schema->new(location => $xsd);
+    1;
+  };
+
+  return undef if $ok;
+
+  my $err = $@ || 'unknown schema compilation error';
+  $err =~ s/\s+\z//;
+  $err =~ s/\n/\n  /g;
+  return $err;
+}
+
+sub runScheval {
+  my ($catalog, $sch, $test) = @_;
+  my @cmd = ('scheval', '-c', $catalog, '-s', $sch, $test);
+  my $out = '';
+
+  # Verbose mode shows the command before we execute it.
+  print join(' ', map { shellQuote($_) } @cmd), "\n" if $opt{v};
+
+  open(my $cmdfh, '-|', @cmd) or die "can't execute scheval: $!\n";
+  while (<$cmdfh>) {
+    $out .= $_;
+  }
+  close $cmdfh;
+
+  return $out;
+}
+
+sub buildSkel {
+  my ($funcHref) = @_;
+
+  return <<"EOSKEL";
 <?xml version="1.0" encoding="UTF-8"?>
-<schema 
-  xmlns="http://purl.oclc.org/dsdl/schematron" 
-  xmlns:xs="http://www.w3.org/2001/XMLSchema" 
-  xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+<schema
+  xmlns="http://purl.oclc.org/dsdl/schematron"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   queryBinding="xslt2">
-  
+
   <title>Rules for reference schema documents</title>
-  
-  <xsl:include href="../ndr-functions.xsl"/>
-  
+
+  <xsl:include href="@{[ xmlAttr($funcHref) ]}"/>
+
   <ns prefix="xs" uri="http://www.w3.org/2001/XMLSchema"/>
   <ns prefix="xsl" uri="http://www.w3.org/1999/XSL/Transform"/>
   <ns prefix="nf" uri="https://docs.oasis-open.org/niemopen/ns/specification/NDR/6.0/#NDRFunctions"/>
@@ -31,96 +314,114 @@ my $skel = <<'EOSKEL';
   <ns prefix="appinfo" uri="https://docs.oasis-open.org/niemopen/ns/model/appinfo/6.0/"/>
   <ns prefix="structures" uri="https://docs.oasis-open.org/niemopen/ns/model/structures/6.0/"/>
 EOSKEL
-
-my $usage = <<'EOUSAGE';
-usage: dotest [-v] [test.xsd...]
-options:
-  -v: verbose, show results from schematron eval
-EOUSAGE
-
-my %opt;
-getopts('v', \%opt) or die $usage;
-
-my @files = @ARGV;
-if (!@ARGV) {
-  opendir(my $dh, ".");
-  @files = readdir($dh);
-  closedir($dh);
-}
-@files = nsort @files;
-
-my $badTestCt = 0;
-foreach my $f (@files) {
-  next unless $f =~ m/\.xsd$/;
-  testFile($f);
-}
-print "All tests OK\n" if $badTestCt == 0;
-printf "%d bad test%s found\n", $badTestCt, ($badTestCt == 1 ? "" : "s")
-    if $badTestCt > 0;
-
-sub testFile {
-  my ($tf) = @_;                # test schema file, eg. "9-17c#2.xsd"
-  my $rn;                       # rule number, eg. "9-17c"
-  my $rf;                       # rule file, eg. "../rule/9-17c.xml"
-  $rn = $tf;
-  $rn =~ s/(#\d+)?\.xsd$//;
-  $rf = "../rule/$rn.xml";
-  print "No rule file for $tf\n" unless -r $rf;
-  return unless -r $rf;
-
-  # Read the test schema file, remember error and warn lines
-  my %line;
-  my $lnum = 0;
-  open TEST, $tf or die "can't open $tf: $!\n";
-  while (<TEST>) {
-    $lnum++;
-    $line{$lnum} = "WARN"  if m/<!--\s*WARN\s*-->/;
-    $line{$lnum} = "ERROR" if m/<!--\s*ERROR\s*-->/;
-  }
-  close TEST;
-
-  # Create schematron file including rule to be tested
-  my $schF  = "test$$.sch";
-  open SCH, ">$schF" or die "can't write $schF: $!\n";
-  print SCH $skel;
-  printf SCH "  <include href=\"%s\"/>\n", $rf;
-  print SCH  "</schema>\n";
-  close SCH;
-
-  # Execute schematron, collect report lines
-  my $result = `scheval -c niem/xml-catalog.xml -s $schF $tf`;
-  my @rlines = split(/\n/,$result);
-  unlink "$schF" or warn "can't unlink $schF: $!\n";
-  print $result if $opt{'v'};
-
-  # Compare results to comments in test schema
-  my %badlines;
-  my $hdr = "Test file $tf:\n";
-  foreach my $rl (@rlines) {
-    if ( $rl =~ m/(WARN|ERROR)\s+[^:]+:(\d+):(\d+) -- Rule ([^:]+):/) {
-      my $kind  = $1;
-      my $errln = $2;
-      my $name  = $4;
-      $badlines{$errln} = 1;
-      if (not defined $line{$errln}) {
-        printf "%s  found %s on line %d, should be OK\n", $hdr, $kind, $errln;
-        $hdr = "";
-      }
-      elsif ($line{$errln} ne $kind) {
-        printf "%s  found %s on line %d, should be %s\n",
-            $hdr, $kind, $errln, $line{$errln};
-        $hdr = "";
-      }
-    }
-  }
-  foreach my $bl (keys %line) {
-    if (not defined $badlines{$bl}) {
-      printf "%s  no error found on line %d (should be %s)\n",
-          $hdr, $bl, $line{$bl};
-      $hdr = "";
-    }
-  }
-  print "Test file $tf OK\n" unless $hdr eq "";
-  $badTestCt++ if $hdr eq "";
 }
 
+sub makeSchPath {
+  my ($base) = @_;
+
+  if ($opt{p}) {
+    my $name = $base;
+    $name =~ s/\.xsd$/.sch/;
+    return File::Spec->catfile($rtestDir, $name);
+  }
+
+  return File::Spec->catfile($rtestDir, "test$$.sch");
+}
+
+sub makeCatalogPath {
+  my ($base) = @_;
+
+  if ($opt{p}) {
+    my $name = $base;
+    $name =~ s/\.xsd$/.catalog.xml/;
+    return File::Spec->catfile($rtestDir, $name);
+  }
+
+  return File::Spec->catfile($rtestDir, "catalog$$.xml");
+}
+
+sub writeCatalog {
+  my ($catF, @docs) = @_;
+
+  open(my $fh, '>', $catF) or die "can't write $catF: $!\n";
+
+  print $fh <<"EOCAT";
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+EOCAT
+
+  foreach my $doc (@docs) {
+    my $abs = abs_path($doc)
+      or die "can't resolve path for catalog entry $doc\n";
+
+    my $tns = getTargetNamespace($abs);
+    my $uri = fileUri($abs);
+
+    print $fh qq{  <uri name="} . xmlAttr($tns) . qq{" uri="} . xmlAttr($uri) . qq{"/>\n};
+  }
+
+  print $fh "</catalog>\n";
+  close $fh;
+}
+
+sub getTargetNamespace {
+  my ($xsd) = @_;
+
+  open(my $fh, '<', $xsd) or die "can't open $xsd: $!\n";
+  local $/ = undef;
+  my $txt = <$fh>;
+  close $fh;
+
+  # Good enough for current test files: find targetNamespace on xs:schema.
+  if ($txt =~ m!<xs:schema\b[^>]*\btargetNamespace="([^"]+)"!s) {
+    return $1;
+  }
+
+  die "no targetNamespace found in $xsd\n";
+}
+
+sub slurpRule {
+  my ($rf) = @_;
+
+  open(my $fh, '<', $rf) or die "can't open $rf: $!\n";
+  local $/ = undef;
+  my $txt = <$fh>;
+  close $fh;
+
+  # Rule files are stored as XML fragments.  Strip a leading XML declaration
+  # if one ever appears, since the generated wrapper already has one.
+  $txt =~ s/^\s*<\?xml\b.*?\?>\s*//s;
+
+  return $txt;
+}
+
+sub fileUri {
+  my ($path) = @_;
+  my $p = $path;
+
+  # Normalize Windows-style separators.
+  $p =~ s!\\!/!g;
+
+  # Convert drive-letter paths to URI path form.
+  $p = "/$p" if $p =~ m!^[A-Za-z]:/!;
+
+  # Percent-encode characters that are unsafe in URI paths.
+  $p =~ s/([^A-Za-z0-9\-\._~\/:])/sprintf("%%%02X", ord($1))/ge;
+
+  return "file://$p";
+}
+
+sub shellQuote {
+  my ($s) = @_;
+  return "''" if !defined($s) || $s eq '';
+  $s =~ s/'/'"'"'/g;
+  return "'$s'";
+}
+
+sub xmlAttr {
+  my ($s) = @_;
+  $s =~ s/&/&amp;/g;
+  $s =~ s/"/&quot;/g;
+  $s =~ s/</&lt;/g;
+  return $s;
+}

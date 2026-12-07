@@ -6,6 +6,7 @@
                           and exists(@namespace)
                           and empty(@appinfo:externalImportIndicator)
                           and not(xs:anyURI(@namespace) = (xs:anyURI('https://docs.oasis-open.org/niemopen/ns/model/structures/6.0/'),
+	                                                   xs:anyURI('https://docs.oasis-open.org/niemopen/ns/model/adapters/niem-xs/6.0/'),
                                                            xs:anyURI('http://www.w3.org/XML/1998/namespace')))]">
       <assert test="some $schema in nf:resolve-namespace(., @namespace) satisfies
                          nf:has-effective-conformance-target-identifier($schema, xs:anyURI('https://docs.oasis-open.org/niemopen/ns/specification/NDR/6.0/#ReferenceSchemaDocument'))"

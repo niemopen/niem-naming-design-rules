@@ -14,19 +14,21 @@ SUBXSL = $(SUB).xsl
 SCH = $(REFSCH) $(EXTSCH) $(SUBSCH)
 XSL = $(REFXSL) $(EXTXSL) $(SUBXSL)
 
-$(REFSCH) : $(addprefix src/, hdr.sch all.sch ref.sch)
+RULEXML = $(wildcard rule/*.xml)
+
+$(REFSCH) : $(addprefix src/, hdr.sch all.sch ref.sch) $(RULEXML)
 	cat $+ > $@
 	echo '</schema>' >>$@
 
-$(EXTSCH) : $(addprefix src/, hdr.sch all.sch ext.sch)
+$(EXTSCH) : $(addprefix src/, hdr.sch all.sch ext.sch) $(RULEXML)
 	cat $+ > $@
 	echo '</schema>' >>$@
 
-$(SUBSCH) : $(addprefix src/, hdr.sch all.sch sub.sch)
+$(SUBSCH) : $(addprefix src/, hdr.sch all.sch sub.sch) $(RULEXML)
 	cat $+ > $@
 	echo '</schema>' >>$@
 
-%.xsl: %.sch
+%.xsl: %.sch src/xsltpp.xsl
 	scheval --compile -s "$<" > TEMPfile
 	xsltproc src/xsltpp.xsl TEMPfile > "$@"
 	rm -f TEMPfile

@@ -1,12 +1,37 @@
   <!-- NDR6 rule 9-45 (same as NDR5 rule 11-17) -->
-  <pattern id="rule9-45" xmlns="http://purl.oclc.org/dsdl/schematron">
-    <title>Element substitution group defined by conformant schema</title>
-    <rule context="xs:element[exists(@substitutionGroup)]">
-      <let name="namespace" value="namespace-uri-from-QName(resolve-QName(@substitutionGroup, .))"/>
-      <assert test="$namespace = nf:get-target-namespace(.)
-                       or exists(ancestor::xs:schema[1]/xs:import[exists(@namespace)
-                                     and $namespace = xs:anyURI(@namespace)
-                                     and empty(@appinfo:externalImportIndicator)])"
-        >Rule 9-45: An element substitution group MUST have either the target namespace or a namespace that is imported as conformant.</assert>
-    </rule>
-  </pattern>
+<pattern id="rule9-45" xmlns="http://purl.oclc.org/dsdl/schematron">
+  <title>Element substitution group defined by conformant schema</title>
+  
+  <rule context="xs:element[@substitutionGroup]">
+    <let name="context" value="."/>
+    <let name="bad-qnames"
+      value="
+      for $t in tokenize(normalize-space(@substitutionGroup), '\s+')
+      return
+        let $q := resolve-QName($t, $context)
+        return
+          let $ns := namespace-uri-from-QName($q)
+          return
+            if (
+              not(
+                $ns = nf:get-target-namespace($context)
+                or exists(
+                  $context/ancestor::xs:schema[1]/xs:import[
+                    exists(@namespace)
+                    and $ns = xs:anyURI(@namespace)
+                    and empty(@appinfo:externalImportIndicator)
+                  ]
+                )
+              )
+            )
+            then $t
+            else ()
+      "/>
+    
+    <assert test="empty($bad-qnames)">
+      Rule 9-45: These substitution group QName(s) do not have either the target namespace or a namespace imported as conformant:
+      <value-of select="string-join($bad-qnames, ', ')"/>.
+    </assert>
+  </rule>
+</pattern>
+

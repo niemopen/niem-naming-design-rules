@@ -5,9 +5,10 @@
       <assert test="every $qname in tokenize(normalize-space(@memberTypes), ' '),
                              $namespace in namespace-uri-from-QName(resolve-QName($qname, .))
                        satisfies ($namespace = nf:get-target-namespace(.)
+                                  or $namespace = 'http://www.w3.org/2001/XMLSchema'
                                   or exists(ancestor::xs:schema[1]/xs:import[exists(@namespace)
                                             and $namespace = xs:anyURI(@namespace)
                                             and empty(@appinfo:externalImportIndicator)]))"
-        >Rule 9-40: Every member type of a union simple type definition MUST have a target namespace that is equal to either the target namespace of the XML Schema document within which it is defined or a namespace that is imported as conformant by the schema document within which it is defined.</assert>
+        >Rule 9-40: Every member type of a union simple type definition MUST have a target namespace that is equal to either the target namespace of the XML Schema document within which it is defined, or a namespace that is imported as conformant by the schema document within which it is defined, or the XML Schema namespace.</assert>
     </rule>
   </pattern>

@@ -1,15 +1,46 @@
 #!/usr/bin/perl
 
 # Run in ndr/sch directory to check the files in ndr/sch/rule
+#
+# Checks Schematron rule files in the rule/ directory for consistency.
+#
+# What it validates:
+# - Each rule XML file is included by at least one of these master files:
+#   refTarget-6.0.sch, extTarget-6.0.sch, or subTarget-6.0.sch.
+# - The embedded comment of the form "NDR6 rule ..." matches the rule
+#   number derived from the filename.
+# - The <pattern id="rule..."> value matches the rule filename.
+# - The visible rule text "Rule ...:" matches the expected rule number.
+#
+# Filename handling:
+# - The rule name comes from the XML filename without the .xml extension.
+# - The rule number is the rule name with any trailing lowercase letter removed
+#   (for rules such as 123a, where the numeric part is 123).
+#
+# Output:
+# - Reports any files with missing includes or mismatched identifiers/text.
+# - With -v, also prints "OK" for files that pass all checks.
+# - Prints a final total error count.
+
+use Getopt::Std;
 
 use warnings;
 use strict;
 
+my $usage = <<'EOUSAGE';
+usage: checkrules [-v]
+options:
+  -v: verbose, show what's right in addition to errors
+EOUSAGE
+
+my %opt;
+getopts('v', \%opt) or die $usage;
+
 my %include;
 
-getIncludes('refTarget.sch');
-getIncludes('extTarget.sch');
-getIncludes('subTarget.sch');
+getIncludes('refTarget-6.0.sch');
+getIncludes('extTarget-6.0.sch');
+getIncludes('subTarget-6.0.sch');
 
 opendir(my $dh, "rule");
 my @files = readdir($dh);
@@ -40,6 +71,7 @@ foreach my $rf (@files) {
   }
   close RULE;
   $errct += $bad;
+  print "$rf: OK\n" if $opt{v} && !$bad;
 }
 printf "%d error%s found\n", $errct, ($errct == 1 ? "" : "s");
 

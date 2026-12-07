@@ -4,6 +4,7 @@
   <include href="rule/7-2b.xml"/>    <!-- Name of Class, Datatype, and Property components -->
   <include href="rule/7-4.xml"/>     <!-- Name of adapter classes -->
   <include href="rule/7-5.xml"/>     <!-- Name of association classes -->
+  <include href="rule/7-6.xml"/>     <!-- Name of literal code type properties -->
   <include href="rule/7-8.xml"/>     <!-- Names ending in "CodeSimpleType" -->
   <include href="rule/7-9.xml"/>     <!-- Name of code list datatypes -->
   <include href="rule/7-10.xml"/>    <!-- Name of abstract properties -->

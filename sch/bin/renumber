@@ -2,6 +2,47 @@
 
 # When you renumber the rules in the NDR document, all of the
 # schematron files need to change!
+#
+# Renumbers Schematron rule files and related references after NDR rule
+# numbers change.
+#
+# What this script does:
+# - Reads a mapping from standard input in the form:
+#     Rule <old> becomes <new>
+# - Verifies that no two old rule numbers map to the same new rule number.
+#
+# It then creates fresh output directories:
+# - rule-new
+# - rtest-new
+#
+# Files updated:
+# - src/all.sch, src/ref.sch, src/ext.sch, src/sub.sch
+#   - Rewrites <include href="rule/..."> references to the new rule numbers.
+#   - Sorts the include lines by numeric rule order and suffix.
+#
+# - rtest/* test schema files
+#   - Renames test files to use the new rule number while preserving:
+#     - letter suffixes such as "a" or "b"
+#     - test number suffixes such as "#3"
+#   - Updates in-file text like "rule <old> test" to "rule <new> test".
+#
+# - rule/* rule XML files
+#   - Renames each rule file to its new rule number.
+#   - Updates internal references so they stay consistent:
+#     - the "NDR6 rule ..." comment
+#     - the pattern id="rule..."
+#     - the visible text "Rule ...:"
+#
+# Safety behavior:
+# - Fails if rule-new or rtest-new already exists, to avoid overwriting work.
+# - Leaves files unchanged when no mapping exists for a given rule number.
+#
+# Intended use:
+# - Run after a reindexing step that changes rule numbering in the NDR
+#   document, so all Schematron sources, generated rule files, and rule
+#   tests stay synchronized.
+#
+# Look at ../../bin/reindex
 
 use warnings;
 use strict;

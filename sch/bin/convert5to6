@@ -1,7 +1,36 @@
 #!/usr/bin/perl
 
-# Conversion of NDR5 schematron to NDR6
-# CPU cycles are cheap, my time is not :-)
+# Converts selected NDR5 Schematron rules into NDR6-style rule files.
+#
+# What this script does:
+# - Reads Schematron input from standard input.
+# - Looks for NDR5 pattern elements with ids like:
+#     <sch:pattern id="rule_10-21">
+# - Uses a hard-coded mapping table to translate each NDR5 rule number
+#   to its corresponding NDR6 rule metadata:
+#     - NDR6 rule number
+#     - NDR6 rule title
+#     - NDR6 rule text
+#     - output file name
+#
+# For each mapped NDR5 rule found:
+# - Creates an output rule file named by the mapped NDR6 file name.
+# - Writes an NDR6 comment noting the source NDR5 rule.
+# - Rewrites the pattern element into NDR6 format.
+# - Copies rule/assert/report content from the input pattern, adjusting
+#   formatting and indentation.
+# - Replaces the original assert/report message text with:
+#     "Rule <n6rule>: <n6text>"
+#
+# URI updates:
+# - Rewrites older NIEM 5.0 / conformance-target URIs to their
+#   NIEM Open / NDR 6.0 equivalents.
+#
+# Notes:
+# - Only patterns present in the mapping table are converted.
+# - The script is intended as a one-way conversion aid, not a general
+#   Schematron transformation tool.
+# - It favors simple text processing over more complex XML handling.
 
 use Data::Dumper;
 
@@ -9,6 +38,8 @@ use warnings;
 use strict;
 
 # n5rule => [ n6rule, n6name, n6text, n6fileName ]
+
+# Mapping table created by genmaptab
 
 my %maptab = (
   '11-1' => ['7-2','Name of Class, Datatype, and Property components','Class and Datatype components MUST have a name ending in "Type"; Property components MUST NOT.','7-2a'],
