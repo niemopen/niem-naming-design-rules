@@ -1,11 +1,10 @@
 .PHONY: all clean md html
 
-NDR     = ndr-v6.0-ps01
+NDR     = ndr-v6.1-draft
 NDRHTML = $(NDR).html
 NDRPDF  = $(NDR).pdf
 SRC     = ndr6src.md
-TITLE   = NIEM Naming and Design Rules (NDR) Version 6.0
-
+TITLE   = NIEM Naming and Design Rules (NDR) Version 6.1 Working Draft
 
 TEMPLATE    = --template=styles/tocTemplate.html
 METADATA    = --metadata title="$(TITLE)"
@@ -32,7 +31,7 @@ PDFARGS = \
   --footer-line \
   --footer-spacing 4 \
   --footer-left '' \
-  --footer-center 'fCopyright © OASIS Open 2025. All Rights Reserved.' \
+  --footer-center 'fCopyright © OASIS Open 2026. All Rights Reserved.' \
   --footer-right 'f{formatted_date}  - Page [page] of [topage]' \
   --footer-font-size 8 \
   --footer-font-name LiberationSans

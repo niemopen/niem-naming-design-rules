@@ -1,6 +1,5 @@
 <h2 id="niem-logo"><img src="https://github.com/niemopen/oasis-open-project/raw/main/artwork/NIEM-NO-Logo-v5.png" alt="NIEM Logo" style="width: 400px; display: block; margin: 0;"</h2>
 
-<!--
 If you want to check the line length in code blocks, uncomment this code block,
 set the width of your markdown preview window so that the following line does not wrap,
 and the final "X" is visible without the horizontal scrollbar:
@@ -9,46 +8,45 @@ and the final "X" is visible without the horizontal scrollbar:
 .........1.........2.........3.........4.........5.........6.........7.........8.........9.........0.........1.........2.........3......X
 This is the width of a code block in the PDF version
 ```
--->
 
-# NIEM Naming and Design Rules (NDR) Version 6.0
-## Project Specification 01
-## 29 August 2025
+# NIEM Naming and Design Rules (NDR) Version 6.1
+## Working Draft
+## 8 December 2026
 
 &nbsp;
 
-#### This stage:
+#### This stage: [TODO]
+<!--
 <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.html</link>  (Authoritative) <br>
 <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.pdf</link>
-
-#### Previous stage:
+-->
+#### Previous stage: [TODO]
+<!--
 <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.html</link> <br>
 <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-psd01.pdf</link> (Authoritative)
-
-#### Latest stage:
-
-<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html</link>  (Authoritative)\
+-->
+#### Latest stage: [TODO]
+<!--
+<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html</link>  (Authoritative) <br>
 <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.pdf</link> 
+-->
 
 #### Open Project:
 [OASIS NIEMOpen OP](https://www.niemopen.org/)
 
 #### Project Chair:
-Katherine Escobar (katherine.b.escobar.civ@mail.mil), [Joint Staff J6](https://www.jcs.mil/Directorates/J6-C4-Cyber/)
+Paul Wormeli (Paul.Wormeli@ijis.org), [IJIS Institute](https://www.ijis.org/)
 
 #### NTAC Technical Steering Committee Chairs:
 Brad Bolliger (brad.bolliger@ey.com), [EY](ey.com) \
-James Cabral (jim@cabral.org), Individual \
 Scott Renner (sar@mitre.org), [MITRE](https://mitre.org/)
 
 #### Editors:
-James Cabral (jim@cabral.org), Individual \
-Tom Carlson (Thomas.Carlson@gtri.gatech.edu), [Georgia Tech Research Institute](https://gtri.gatech.edu/) \
 Scott Renner (sar@mitre.org), [MITRE](https://mitre.org/)
 
 #### Related work:
 This specification replaces or supersedes:
-* _National Information Exchange Model Naming and Design Rules_. Version 5.0 December 18, 2020. NIEM Technical Architecture Committee (NTAC). <link>https://reference.niem.gov/niem/specification/naming-and-design-rules/5.0/niem-ndr-5.0.html</link>.
+* _NIEM Naming and Design Rules (NDR) Version 6.0_. Edited by James Cabral, Tom Carlson, and Scott Renner. 05 December 2025. OASIS Standard. <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/os/niem-ndr-v6.0-os.html</link>.
 
 This specification is related to:
 * _NIEM Model Version 6.0_. Edited by Christina Medlin. \
@@ -75,16 +73,16 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 #### Citation format:
 When referencing this specification the following citation format should be used:
 
-**[NIEM-NDR-v6.0]**
+**[NIEM-NDR-v6.1]**
 
 _NIEM Naming and Design Rules (NDR) Version 6.0_. Edited by Scott Renner. DATE-TODO.  OASIS Project Specification 01. \
-<link>https://docs.oasis-open.org/niemopen/ndr/v6.0/psd01/ndr-v6.0-ps01.html</link>.\
-Latest stage: <link>https://docs.oasis-open.org/niemopen/ndr/v6.0/ndr-v6.0.html</link>.
+<link>https://docs.oasis-open.org/niemopen/ndr/v6.1/TODO</link>.\
+Latest stage: <link>https://docs.oasis-open.org/niemopen/ndr/v6.1/TODO</link>.
 
 -------
 
 ## Notices
-Copyright &copy; OASIS Open 2025. All Rights Reserved.
+Copyright &copy; OASIS Open 2026. All Rights Reserved.
 
 Distributed under the terms of the OASIS [IPR Policy](https://www.oasis-open.org/policies-guidelines/ipr/).
 
@@ -4827,9 +4825,15 @@ Jacobs, I. "Architecture of the World Wide Web, Volume One". W3C Recommendation 
 
 -------
 
-# Appendix H. Acknowledgments
+# Appendix H. Changes since NDR 6.0
 
-## H.1 Participants
+* Rule 9-40 changed to permit XSD primitive datatypes in a union. 
+
+-------
+
+# Appendix I. Acknowledgments
+
+## I.1 Participants
 
 The following individuals have participated in the creation of this specification and are gratefully acknowledged:
 
@@ -4865,7 +4869,7 @@ The following individuals have participated in the creation of this specificatio
 
 -------
 
-# Appendix I. Notices
+# Appendix J. Notices
 
 (This required section should not be altered, except to modify the license information in the second paragraph if needed.)
 
@@ -4897,6 +4901,8 @@ As stated in the OASIS IPR Policy, the following three paragraphs in brackets ap
 
 The name "OASIS" is a trademark of [OASIS](https://www.oasis-open.org/), the owner and developer of this specification, and should be used only to refer to the organization and its official outputs. OASIS welcomes reference to, and implementation and use of, specifications, while reserving the right to enforce its marks against misleading uses. Please see https://www.oasis-open.org/policies-guidelines/trademark/ for above guidance.
 
+
+<!-- CSS goes here to make VSC preview work -->
 <!-- OASIS style -->
 <style>
 body {
