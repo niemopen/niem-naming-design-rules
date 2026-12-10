@@ -12,8 +12,8 @@ General questions about OASIS Open Projects may be directed to OASIS staff at pr
 
 This repository branch contains the working draft of NDR 6.1.  That draft has not yet reached the status of a Project Specification Draft.
 
-* HTML: [ndr-v6.1-draft.html](https://niemopen.github.io/niem-naming-design-rules/ndr-v6.1-draft.html)
-* PDF:  [ndr-v6.1-draft.pdf](https://niemopen.github.io/niem-naming-design-rules/ndr-v6.1-draft.pdf)
+* HTML: [ndr-v6.1-draft.html](https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.html)
+* PDF:  [ndr-v6.1-draft.pdf](https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.pdf)
 
 ## Generating NDR6
 
