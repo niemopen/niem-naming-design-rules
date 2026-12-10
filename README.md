@@ -1,6 +1,6 @@
 <img src="https://github.com/niemopen/oasis-open-project/blob/main/artwork/NIEM-NO-Logo-v5.png" width="200">
 
-# NIEM Naming and Design Rules (NDR) 6.0
+# NIEM Naming and Design Rules (NDR) 6.1 Working Draft
 
 This repository is part of the NIEM Open Project.
 
@@ -10,25 +10,34 @@ General questions about OASIS Open Projects may be directed to OASIS staff at pr
 
 ## Status
 
-NDR 6.0 PS 01 is a complete rewrite of the previous NDR 5.0.  It was approved by the NIEMOpen PGB on 29 August 2025.  The approved specification is posted at [docs.oasis-open.org/niemopen/ndr/v6.0](https://docs.oasis-open.org/niemopen/ndr/v6.0/).
+This repository branch contains the working draft of NDR 6.1.  That draft has not yet reached the status of a Project Specification Draft.
 
-* HTML:  [ndr-v6.0-ps01.html](https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.html)
-
-* PDF:  [ndr-v6.0-ps01.pdf](https://docs.oasis-open.org/niemopen/ndr/v6.0/ps01/ndr-v6.0-ps01.pdf)
-
-Please post comments on NDR 6.0 PS01 on the [issues page](https://github.com/niemopen/niem-naming-design-rules/issues).
+* HTML: [ndr-v6.1-draft.html](https://niemopen.github.io/niem-naming-design-rules/ndr-v6.1-draft.html)
+* PDF:  [ndr-v6.1-draft.pdf](https://niemopen.github.io/niem-naming-design-rules/ndr-v6.1-draft.pdf)
 
 ## Generating NDR6
 
-* NDR 6.0 is written in Markdown.  The source file edited by people is [ndr6src.md](ndr6src.md).
+* NDR 6.1 is written in Markdown.  The source file edited by people is [ndr6src.md](ndr6src.md).
 * The markdown version of NDR6 is generated via Perl scripts, which
   * Transforms defined terms in the text into dot-links (*for example,* <a class="termRef" href="">·message type·</a>) pointing to definitions in the Glossary
   * Transforms references into links to Appendix A (References)
   * Generates an index of figures and rules
   * Generates a cross reference of NDR5 rules to NDR6 rules
 * HTML is generated from the intermediate Markdown with [**pandoc 3.0**](https://pandoc.org)
-* PDF is generated from the HTML with wkhtmltopdf
+* PDF is generated from the HTML with [**wkhtmltopdf**](https://wkhtmltopdf.org/)
 * Build automation is controlled by a [Makefile](Makefile).
+
+## NDR 6.0
+
+The authoritative version of the NIEM Naming and Design Rules is version 6.0.  NDR 6.0 is a complete rewrite of the previous NDR 5.0.  It was approved as an OASIS Standard by the NIEMOpen PGB on 28 November 2025.  The approved specification is posted at [docs.oasis-open.org/niemopen/ndr/v6.0](https://docs.oasis-open.org/niemopen/ndr/v6.0/).
+
+* HTML:  [ndr-v6.0-os.html](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html)
+
+* PDF:  [ndr-v6.0-os.pdf](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.pdf)
+
+Please post comments on NDR 6.0 PS01 on the [issues page](https://github.com/niemopen/niem-naming-design-rules/issues).
+
+
 
 ## What's in this directory
 
