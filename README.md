@@ -15,6 +15,8 @@ This repository branch contains the working draft of NDR 6.1.  That draft has no
 * HTML: [ndr-v6.1-draft.html](https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.html)
 * PDF:  [ndr-v6.1-draft.pdf](https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.pdf)
 
+Discussion of NDR 6.1 takes place on the [issues page](https://github.com/niemopen/niem-naming-design-rules/issues).
+
 ## Generating NDR6
 
 * NDR 6.1 is written in Markdown.  The source file edited by people is [ndr6src.md](ndr6src.md).
@@ -31,11 +33,11 @@ This repository branch contains the working draft of NDR 6.1.  That draft has no
 
 The authoritative version of the NIEM Naming and Design Rules is version 6.0.  NDR 6.0 is a complete rewrite of the previous NDR 5.0.  It was approved as an OASIS Standard by the NIEMOpen PGB on 28 November 2025.  The approved specification is posted at [docs.oasis-open.org/niemopen/ndr/v6.0](https://docs.oasis-open.org/niemopen/ndr/v6.0/).
 
-* HTML:  [ndr-v6.0-os.html](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.html)
+* HTML:  [ndr-v6.0-os.html](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/niem-ndr-v6.0-os.html)
 
-* PDF:  [ndr-v6.0-os.pdf](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/ndr-v6.0-os.pdf)
+* PDF:  [ndr-v6.0-os.pdf](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/niem-ndr-v6.0-os.pdf)
 
-Please post comments on NDR 6.0 PS01 on the [issues page](https://github.com/niemopen/niem-naming-design-rules/issues).
+Please post comments on NDR 6.0 on the [issues page](https://github.com/niemopen/niem-naming-design-rules/issues).
 
 
 
