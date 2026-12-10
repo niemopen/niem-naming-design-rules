@@ -1,0 +1,42 @@
+name: Publish dev draft docs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - dev
+    paths:
+      - ndr-v6.1-draft.html
+      - ndr-v6.1-draft.pdf
+      - images/**
+      - styles/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Prepare site files
+        run: |
+          mkdir -p _site
+          mkdir -p _site/6.1/draft
+
+          cp ndr-v6.1-draft.html _site/6.1/draft/
+          cp ndr-v6.1-draft.pdf _site/6.1/draft/
+
+          if [ -d images ]; then cp -R images _site/6.1/draft/; fi
+          if [ -d styles ]; then cp -R styles _site/6.1/draft/; fi
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./_site
+          keep_files: true
