@@ -1,0 +1,46 @@
+name: Publish main docs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - index.md
+      - ndr-v6.0-os.html
+      - ndr-v6.0-os.pdf
+      - web/**
+      - images/**
+      - styles/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Prepare site files
+        run: |
+          mkdir -p _site
+          mkdir -p _site/6.0/os
+
+          cp index.md _site/index.md
+          cp ndr-v6.0-os.html _site/6.0/os/
+          cp ndr-v6.0-os.pdf _site/6.0/os/
+
+          if [ -d images ]; then cp -R images _site/6.0/os/; fi
+          if [ -d styles ]; then cp -R styles _site/6.0/os/; fi
+          if [ -d web ]; then cp -R web _site/; fi
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./_site
+          keep_files: true

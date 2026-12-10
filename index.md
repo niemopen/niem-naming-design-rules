@@ -1,4 +1,3 @@
-
 **NIEM Naming and Design Rules (NDR)**
 
 [GitHub Repo](https://github.com/niemopen/niem-naming-design-rules/) |
@@ -21,17 +20,32 @@ This document provides the normative specifications for creating data models, na
 
   <tr>
     <td>NIEMOpen</td>
-    <td>NDR 6.0 PS01</td>
+    <td>NDR 6.1 Working Draft</td>
     <td>
-      <a href="ndr-v6.0-ps01.html">HTML</a> |
-      <a href="ndr-v6.0-ps01.pdf">PDF</a> |
-      <a href="https://github.com/niemopen/niem-naming-design-rules/blob/6.0-ps01/ndr6src.md">Markdown</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.html">HTML</a> |
+      <a href="https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.pdf">PDF</a> |
+      <a href="https://github.com/niemopen/niem-naming-design-rules/blob/dev/ndr6src.md">Markdown</a>
+    </td>
+    <td>n/a</td>
+    <td>
+      <a href="https://github.com/niemopen/niem-naming-design-rules/tree/dev" title="niemopen/niem-naming-design-rules dev branch">Link</a>
+    </td>
+    <td>2026</td>
+  </tr>
+
+  <tr>
+    <td>NIEMOpen</td>
+    <td>NDR 6.0 OS</td>
+    <td>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/6.0/os/ndr-v6.0-os.html">HTML</a> |
+      <a href="https://niemopen.github.io/niem-naming-design-rules/6.0/os/ndr-v6.0-os.pdf">PDF</a> |
+      <a href="https://github.com/niemopen/niem-naming-design-rules/blob/main/ndr6src.md">Markdown</a>
     </td>
     <td>
-      <a href="web/6.0/niem-ndr-6.0-ps01-schematron.zip">Download zip</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/6.0/niem-ndr-6.0-os-schematron.zip">Download zip</a>
     </td>
     <td>
-      <a href="https://github.com/niemopen/niem-naming-design-rules/tree/6.0-ps01" title="niemopen/niem-naming-design-rules 6.0-ps01 tag">Link</a>
+      <a href="https://github.com/niemopen/niem-naming-design-rules/tree/main" title="niemopen/niem-naming-design-rules main branch">Link</a>
     </td>
     <td>2025</td>
   </tr>
@@ -40,14 +54,14 @@ This document provides the normative specifications for creating data models, na
     <td>NIEM</td>
     <td>NDR 5.0</td>
     <td>
-      <a href="web/5.0/niem-ndr.html">HTML</a> |
-      <a href="web/5.0/niem-ndr.txt">Text</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/5.0/niem-ndr.html">HTML</a> |
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/5.0/niem-ndr.txt">Text</a>
     </td>
     <td>
-      <a href="web/5.0/NIEM-NDR-5.0.zip">Download zip</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/5.0/NIEM-NDR-5.0.zip">Download zip</a>
     </td>
     <td>
-      <a href="https://github.com/NIEM/NIEM-NDR/tree/v5.0" title="NIEM/NIEM-NDR v5.0"> Link</a>
+      <a href="https://github.com/NIEM/NIEM-NDR/tree/v5.0" title="NIEM/NIEM-NDR v5.0">Link</a>
     </td>
     <td>2020</td>
   </tr>
@@ -56,14 +70,14 @@ This document provides the normative specifications for creating data models, na
     <td>NIEM</td>
     <td>NDR 4.0</td>
     <td>
-      <a href="web/4.0/niem-ndr-doc.html">HTML</a> |
-      <a href="web/4.0/niem-ndr-doc.txt">Text</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/4.0/niem-ndr-doc.html">HTML</a> |
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/4.0/niem-ndr-doc.txt">Text</a>
     </td>
     <td>
-      <a href="web/4.0/NIEM-NDR-4.0.zip">Download zip</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/4.0/NIEM-NDR-4.0.zip">Download zip</a>
     </td>
     <td>
-      <a href="https://github.com/NIEM/NIEM-NDR/tree/v4.0" title="NIEM/NIEM-NDR v4.0"> Link</a>
+      <a href="https://github.com/NIEM/NIEM-NDR/tree/v4.0" title="NIEM/NIEM-NDR v4.0">Link</a>
     </td>
     <td>2017</td>
   </tr>
@@ -72,14 +86,14 @@ This document provides the normative specifications for creating data models, na
     <td>NIEM</td>
     <td>NDR 3.0</td>
     <td>
-      <a href="web/3.0/ndr-doc.html">HTML</a> |
-      <a href="web/3.0/ndr-doc.txt">Text</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/3.0/ndr-doc.html">HTML</a> |
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/3.0/ndr-doc.txt">Text</a>
     </td>
     <td>
-      <a href="web/3.0/NIEM-NDR-3.0.zip">Download zip</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/3.0/NIEM-NDR-3.0.zip">Download zip</a>
     </td>
     <td>
-      <a href="https://github.com/NIEM/NIEM-NDR/tree/v3.0" title="NIEM/NIEM-NDR v3.0"> Link</a>
+      <a href="https://github.com/NIEM/NIEM-NDR/tree/v3.0" title="NIEM/NIEM-NDR v3.0">Link</a>
     </td>
     <td>2014</td>
   </tr>
@@ -88,8 +102,8 @@ This document provides the normative specifications for creating data models, na
     <td>NIEM</td>
     <td>NDR 1.3</td>
     <td>
-      <a href="web/1.3/niem-ndr-1.3.pdf">PDF</a> |
-      <a href="web/1.3/niem-type-augmentation-1.0.pdf">Type Augmentation</a>
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/1.3/niem-ndr-1.3.pdf">PDF</a> |
+      <a href="https://niemopen.github.io/niem-naming-design-rules/web/1.3/niem-type-augmentation-1.0.pdf">Type Augmentation</a>
     </td>
     <td>n/a</td>
     <td>
