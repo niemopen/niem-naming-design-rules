@@ -14,8 +14,8 @@ General questions about OASIS Open Projects may be directed to OASIS staff at pr
 
 NDR 6.0 is a complete rewrite of the previous NDR 5.0.  It was approved as an OASIS Standard by the NIEMOpen PGB on 28 November 2025.  The approved standard is posted at [docs.oasis-open.org/niemopen/ndr/v6.0/os/](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/).
 
-* HTML draft: [ndr-v6.1-draft.html](https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.html)
-* PDF draft: [ndr-v6.1-draft.pdf](https://niemopen.github.io/niem-naming-design-rules/6.1/draft/ndr-v6.1-draft.pdf)
+* HTML: [ndr-v6.0-os.html](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/niem-ndr-v6.0-os.html)
+* PDF: [ndr-v6.0-os.pdf](https://docs.oasis-open.org/niemopen/ndr/v6.0/os/niem-ndr-v6.0-os.pdf)
 
 Please post comments on NDR 6.0 on the [issues page](https://github.com/niemopen/niem-naming-design-rules/issues).
 
